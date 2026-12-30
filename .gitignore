@@ -8,3 +8,5 @@ __pycache__/
 .DS_Store
 # The Kaggle CSV is not redistributed; model/train.py downloads a public copy on first run.
 data/
+
+.env
