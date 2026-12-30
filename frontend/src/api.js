@@ -21,7 +21,7 @@ export const api = {
   personas: () => request('/personas'),
   modelCard: () => request('/model-card'),
   predict: (employee) => request('/predict', employee),
-  suggestPlan: (employee) => request('/suggest-plan', { employee }),
+  suggestPlan: (employee, notes) => request('/suggest-plan', { employee, notes }),
   whatif: (employee, changes) => request('/whatif', { employee, changes }),
   sweep: (employee, feature) => request('/sweep', { employee, feature }),
 }
