@@ -13,7 +13,7 @@ export default function RetentionPlan({ employee }) {
       setPlan({ source: r.source, items: r.suggestions.map((s) => ({
         title: `${s.action} (${s.factor})`, text: s.note ? `${s.action}: ${s.note}` : s.action,
       })) })
-    } catch (e) { setError(e.message) }
+    } catch (e) { setPlan(null); setError('Suggestion unavailable') }
     setBusy(false)
   }
   const edit = (i, text) => setPlan({ ...plan, items: plan.items.map((x, j) => (j === i ? { ...x, text } : x)) })
@@ -24,7 +24,7 @@ export default function RetentionPlan({ employee }) {
       <h3>Retention plan</h3>
       <button className="chip" onClick={draft} disabled={busy}>{busy ? 'Drafting…' : 'Draft retention plan'}</button>
       {error && <p className="error">{error}</p>}
-      {plan && <p className="muted small">{plan.source === 'ai' ? 'AI draft. Check it before using.' : 'Standard suggestions (AI not used).'}</p>}
+      {plan && <p className="muted small">{plan.source === 'ai' ? 'AI draft. Check it before using.' : 'Suggestion unavailable. Showing standard suggestions.'}</p>}
       {plan?.items.map((s, i) => (
         <div key={s.title}>
           <label className="small">{s.title}

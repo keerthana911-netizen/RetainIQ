@@ -7,6 +7,7 @@ const BASE = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')
 async function request(path, body) {
   const res = await fetch(BASE + path, {
     method: body ? 'POST' : 'GET',
+    signal: AbortSignal.timeout(70000),
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   })
