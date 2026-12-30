@@ -91,7 +91,7 @@ def register_ai(app, predictor):
             raise ValueError("Send an 'employee' object with known fields only.")
         drivers = predictor.predict(employee)["explanation"]["drivers"]
         drivers = [d for d in drivers
-                   if d["direction"] == "increases" and d["feature"] not in C.SENSITIVE][:4]
+                   if d["direction"] == "increases" and d["feature"] not in C.SENSITIVE and d["feature"] in employee][:4]
         if drivers:
             try:
                 return jsonify(source="ai", suggestions=ask_model(drivers))
