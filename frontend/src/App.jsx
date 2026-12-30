@@ -3,6 +3,7 @@ import { api, useDebounced } from './api'
 import EmployeeForm from './components/EmployeeForm'
 import Gauge from './components/Gauge'
 import Drivers from './components/Drivers'
+import RetentionPlan from './components/RetentionPlan'
 import WhatIf from './components/WhatIf'
 import ModelCard from './components/ModelCard'
 import './App.css'
@@ -87,6 +88,7 @@ export default function App() {
                 </p>
                 <h3>Why this score</h3>
                 <Drivers explanation={result.explanation} />
+                <RetentionPlan key={JSON.stringify(employee)} employee={employee} />
                 {result.assumed_defaults.length > 0 && (
                   <p className="muted small">{result.assumed_defaults.length} fields not provided were set to typical values.</p>
                 )}

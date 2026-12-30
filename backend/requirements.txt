@@ -12,3 +12,4 @@ scipy==1.18.1
 shap==0.54.1
 # Only needed if a retrain promotes XGBoost to champion; CPU-only wheel keeps the image small.
 xgboost-cpu==3.4.1
+python-dotenv==1.2.5

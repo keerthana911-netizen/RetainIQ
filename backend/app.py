@@ -14,6 +14,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 import config as C
+from ai_helper import register_ai
 from predictor import Predictor
 
 log = logging.getLogger("retainiq")
@@ -24,6 +25,7 @@ app.config["MAX_CONTENT_LENGTH"] = 100 * 1024
 CORS(app, origins=os.environ.get("ALLOWED_ORIGINS", "*").split(","))
 
 predictor = Predictor()
+register_ai(app, predictor)
 
 
 def _json() -> dict:
