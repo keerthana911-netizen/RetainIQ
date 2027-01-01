@@ -154,3 +154,14 @@ The deployed model was a Random Forest while the README described Logistic Regre
 ## Author
 
 Built by [Keerthana](https://github.com/keerthana911-netizen). Data: IBM HR Analytics Employee Attrition & Performance (Kaggle, `pavansubhasht`).
+
+## AI retention plan helper
+
+Drafts three editable suggestions using a local Ollama model. No API key is needed.
+
+1. Run `ollama pull gemma4:e2b`.
+2. Optional: set `OLLAMA_MODEL` and `OLLAMA_URL` in `backend/.env` (never commit it).
+3. Start the backend and frontend, then press "Draft retention plan".
+
+If the model is unavailable, standard suggestions are shown. The AI does not run on the deployed site.
+Tests: `python tests/ai_cases.py` and `python tests/ai_injection.py` (backend must be running).
